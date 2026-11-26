@@ -154,3 +154,9 @@ cython_debug/
 *.db
 *.sqlite
 *.log
+
+# Confidential / Sensitive data
+.env*
+!.env.example
+missing_regions.json
+expired_data.json

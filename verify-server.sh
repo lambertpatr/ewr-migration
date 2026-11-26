@@ -75,7 +75,7 @@ echo ""
 # Test 5: Database connection
 echo -e "${YELLOW}Test 5: Database connectivity...${NC}"
 ssh ${USER}@${SERVER} << 'EOF'
-export PGPASSWORD='ewura@123'
+export PGPASSWORD=""
 if psql -h localhost -U postgres -d eservice_applications -c "SELECT 1;" &> /dev/null; then
     echo "✓ Database connection successful"
     echo "Database: eservice_applications"

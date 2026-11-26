@@ -1,3 +1,4 @@
+import os
 #!/usr/bin/env python3
 """Find which 9 Excel rows did not get inserted into the DB fees table."""
 import sys, os
@@ -14,7 +15,7 @@ df.columns = [str(c).strip().lower() for c in df.columns]
 cap_from = 'capacityfrom' if 'capacityfrom' in df.columns else 'acapacityfrom'
 cap_to   = 'capacityto'   if 'capacityto'   in df.columns else 'acapacityto'
 
-conn = psycopg2.connect(host='10.1.8.144', port=5432, dbname='auth_migration_v2', user='appuser', password='ewura@123')
+conn = psycopg2.connect(host='10.1.8.144', port=5432, dbname='auth_migration_v2', user='appuser', password=os.getenv('DB_PASSWORD', ''))
 cur = conn.cursor()
 
 cur.execute("""

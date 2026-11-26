@@ -81,9 +81,9 @@ To guarantee continuous availability and regulatory compliance, three distinct r
    ```
 2. **Re-create & Restore Database**:
    ```bash
-   PGPASSWORD='ewura@123' dropdb -h localhost -U postgres eservice_applications
-   PGPASSWORD='ewura@123' createdb -h localhost -U postgres -O appuser eservice_applications
-   PGPASSWORD='ewura@123' pg_restore -h localhost -U postgres -d eservice_applications -v /var/lib/pgsql/backups/pre_migration_${TIMESTAMP}/eservice_applications_pre_mig.dump
+   PGPASSWORD='<DB_PASSWORD>' dropdb -h localhost -U postgres eservice_applications
+   PGPASSWORD='<DB_PASSWORD>' createdb -h localhost -U postgres -O appuser eservice_applications
+   PGPASSWORD='<DB_PASSWORD>' pg_restore -h localhost -U postgres -d eservice_applications -v /var/lib/pgsql/backups/pre_migration_${TIMESTAMP}/eservice_applications_pre_mig.dump
    ```
 3. **Re-start Services**: Verify application health (`/actuator/health`).
 

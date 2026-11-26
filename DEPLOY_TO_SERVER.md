@@ -111,17 +111,17 @@ cd /var/lib/pgsql/scripts/ewura-migration
 cat > .env << 'EOF'
 # Production database connection
 # Option 1: Use local postgres user (recommended if DB is on same server)
-DATABASE_URL=postgresql+psycopg2://postgres:ewura%40123@localhost:5432/eservice_applications
+DATABASE_URL=postgresql+psycopg2://postgres:<DB_PASSWORD>@localhost:5432/eservice_applications
 
 # Option 2: Use remote database (if DB is on 10.1.8.166)
-# DATABASE_URL=postgresql+psycopg2://appuser:ewura%40123@10.1.8.166:5432/eservice_applications
+# DATABASE_URL=postgresql+psycopg2://appuser:<DB_PASSWORD>@10.1.8.166:5432/eservice_applications
 EOF
 
 # Secure the .env file
 chmod 600 .env
 ```
 
-**Note:** Postgres password is `ewura@123` (URL-encoded as `ewura%40123`)
+**Note:** Postgres password is `<DB_PASSWORD>` (URL-encoded as `<DB_PASSWORD>`)
 
 ---
 
@@ -291,10 +291,10 @@ sudo chmod 600 /var/lib/pgsql/scripts/ewura-migration/.env
 
 ### Database Connection Issues
 ```bash
-# Test database connection as postgres user (password: ewura@123)
+# Test database connection as postgres user (password: <DB_PASSWORD>)
 sudo -i -u postgres
 psql -h localhost -U postgres -d eservice_applications -c "SELECT version();"
-# When prompted, enter: ewura@123
+# When prompted, enter: <DB_PASSWORD>
 
 # Or test with the app user
 psql -h 10.1.8.166 -U appuser -d eservice_applications -c "SELECT version();"
@@ -345,7 +345,7 @@ sudo systemctl restart ewura-migration-api
 |---|---|
 | **Server** | 10.1.8.144 |
 | **Admin User** | ewura-admin (password: secure@123) |
-| **Postgres Password** | ewura@123 |
+| **Postgres Password** | <DB_PASSWORD> |
 | **Install Path** | /var/lib/pgsql/scripts/ewura-migration |
 | **Owner** | postgres:postgres |
 | **Service Name** | ewura-migration-api |

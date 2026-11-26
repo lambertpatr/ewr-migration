@@ -1,6 +1,7 @@
+import os
 #!/usr/bin/env python3
 import psycopg2
-conn = psycopg2.connect(host='10.1.8.144', port=5432, dbname='auth_migration_v2', user='appuser', password='ewura@123')
+conn = psycopg2.connect(host='10.1.8.144', port=5432, dbname='auth_migration_v2', user='appuser', password=os.getenv('DB_PASSWORD', ''))
 cur = conn.cursor()
 cur.execute("""
     SELECT column_name, data_type, is_nullable, column_default

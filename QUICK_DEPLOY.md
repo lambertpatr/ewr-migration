@@ -83,7 +83,7 @@ pip install -r requirements.txt
 ```bash
 # Still as postgres user
 cat > .env << 'EOF'
-DATABASE_URL=postgresql+psycopg2://postgres:ewura%40123@localhost:5432/eservice_applications
+DATABASE_URL=postgresql+psycopg2://postgres:<DB_PASSWORD>@localhost:5432/eservice_applications
 EOF
 
 chmod 600 .env
@@ -148,7 +148,7 @@ sudo -i -u postgres
 
 # Test local connection
 psql -h localhost -d eservice_applications -c "SELECT version();"
-# Password: ewura@123
+# Password: <DB_PASSWORD>
 
 # List tables
 psql -h localhost -d eservice_applications -c "\dt"
@@ -223,7 +223,7 @@ uvicorn app.main:app --host 0.0.0.0 --port 8000
 # Verify postgres password
 sudo -i -u postgres
 psql -h localhost -d eservice_applications
-# Password: ewura@123
+# Password: <DB_PASSWORD>
 
 # Check .env file
 cat /var/lib/pgsql/scripts/ewura-migration/.env
@@ -249,6 +249,6 @@ sudo systemctl restart ewura-migration-api
 - IP: 10.1.8.144
 - Admin User: ewura-admin
 - Admin Password: secure@123
-- Postgres Password: ewura@123
+- Postgres Password: <DB_PASSWORD>
 - Deploy Path: /var/lib/pgsql/scripts/ewura-migration
 - API URL: http://10.1.8.144:8000/docs

@@ -1,7 +1,8 @@
+import os
 import psycopg2
 import pandas as pd
 
-conn_str = "dbname='eservice_applications' user='appuser' host='10.1.8.166' password='ewura@123'"
+conn_str = "dbname='eservice_applications' user='appuser' host='10.1.8.166' password=os.getenv('DB_PASSWORD', '')"
 query = """
 SELECT id, application_number, approval_no, license_type, created_at, updated_at
 FROM public.applications 
